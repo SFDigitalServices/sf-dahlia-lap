@@ -78,3 +78,27 @@
 .table-no-wrap {
   white-space: nowrap;
 }
+
+.modal--invite_content {
+  padding: 2rem 1.5rem 0.5rem;
+
+  .modal--invite_header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .modal-title {
+      color: #30383a;
+      font-family: 'Lato';
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+  }
+
+  .modal--invite_header--bordered {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--theme-border-default, #dedee0);
+  }
+}

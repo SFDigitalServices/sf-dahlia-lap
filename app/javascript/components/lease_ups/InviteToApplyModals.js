@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
 
+import classNames from 'classnames'
 import arrayMutators from 'final-form-arrays'
 import { map } from 'lodash'
 import moment from 'moment'
@@ -17,6 +18,35 @@ import { INVITE_EMAILS_CONTEXT } from 'utils/inviteEmail'
 
 import InviteToApplyUploadUrlTable, { UPLOAD_URL_INPUT_PREFIX } from './InviteToApplyUploadUrlTable'
 import { buildRowData } from './LeaseUpApplicationsTableContainer'
+
+const InfoCircleIcon = () => (
+  <svg width='20' height='20' viewBox='0 0 20 20' fill='none' aria-hidden='true'>
+    <path
+      d='M9.59961 0C14.9015 0 19.1992 4.29768 19.1992 9.59961C19.1992 14.9015 14.9015 19.1992 9.59961 19.1992C4.29768 19.1992 0 14.9015 0 9.59961C2.09392e-07 4.29768 4.29768 2.09398e-07 9.59961 0ZM8.39941 8.39941C7.90245 8.39952 7.5 8.80281 7.5 9.2998C7.50011 9.79671 7.90251 10.1991 8.39941 10.1992H8.7041C8.89576 10.1995 9.0376 10.3773 8.99609 10.5645L8.44531 13.0439C8.1539 14.3553 9.15186 15.5993 10.4951 15.5996H10.7998C11.2968 15.5995 11.6992 15.1962 11.6992 14.6992C11.699 14.2024 11.2966 13.7999 10.7998 13.7998H10.4951C10.3034 13.7995 10.1615 13.6218 10.2031 13.4346L10.7539 10.9551C11.0452 9.64379 10.0473 8.39968 8.7041 8.39941H8.39941ZM9.59961 3.59961C8.93687 3.59961 8.39941 4.13706 8.39941 4.7998C8.39952 5.46246 8.93693 6 9.59961 6C10.2623 6 10.7997 5.46246 10.7998 4.7998C10.7998 4.13706 10.2624 3.59961 9.59961 3.59961Z'
+      fill='#0067BE'
+    />
+  </svg>
+)
+
+const PaperPlaneTopIcon = () => (
+  <svg width='20' height='20' viewBox='0 0 20 20' fill='none' aria-hidden='true'>
+    <path
+      d='M5.00044 10.0052L2.72461 2.60938C8.16867 4.19271 13.3024 6.69392 17.9046 10.0052C13.3027 13.3164 8.16921 15.8176 2.72544 17.401L5.00044 10.0052ZM5.00044 10.0052H11.2504'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='1.5'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+    />
+  </svg>
+)
+
+const InviteModalHeader = ({ title, subtitle, className }) => (
+  <header className={classNames('modal--invite_header', className)}>
+    <h1 className='modal-title no-margin'>{title}</h1>
+    <p>{subtitle}</p>
+  </header>
+)
 
 export const InviteToApplyModals = forwardRef((props, ref) => {
   const INVITE_APPLY_UPLOAD_KEY = 'invite-to-apply-file-upload-url'
@@ -351,8 +381,6 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
     <>
       <FormModal
         isOpen={inviteModalState.uploadUrl}
-        title={inviteContext?.url?.title || ''}
-        subtitle={inviteContext?.url?.subtitle || ''}
         onSubmit={uploadUrlModalSubmit}
         handleClose={handleCloseInviteModal}
         primary='next'
@@ -361,50 +389,54 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
         initialValues={inviteModalValues}
       >
         {() => (
-          <div className={'form-group'}>
-            <FormGrid.Row>
-              <FormGrid.Item width='100%'>
-                <InputField
-                  label={inviteContext?.url?.label || ''}
-                  labelId='doc-upload-url-label'
-                  fieldName={INVITE_APPLY_UPLOAD_KEY}
-                  id={INVITE_APPLY_UPLOAD_KEY}
-                  cols='30'
-                  rows='10'
-                  ariaDescribedby='invite-to-apply-upload-url-label'
-                  maxLength='255'
-                  validation={validate.isValidUrl('Please enter a valid URL')}
-                />
-              </FormGrid.Item>
-            </FormGrid.Row>
-            <FormGrid.Row>
-              <FormGrid.Item width='100%'>
-                <HelpText
-                  id='invite-to-apply-file-upload-url-help'
-                  note={inviteContext?.url?.helpText || ''}
-                />
-              </FormGrid.Item>
-            </FormGrid.Row>
-            {inviteContext?.url?.urlPerApp && (
-              <p>
-                <a
-                  href='#'
-                  onClick={(evt) => {
-                    setUrlPerApplcation(true)
-                    evt.preventDefault()
-                  }}
-                >
-                  {inviteContext.url.urlPerApp}
-                </a>
-              </p>
-            )}
+          <div className={'modal--invite_content'}>
+            <InviteModalHeader
+              title={inviteContext?.url?.title || ''}
+              subtitle={inviteContext?.url?.subtitle || ''}
+            />
+            <div className={'form-group'}>
+              <FormGrid.Row>
+                <FormGrid.Item width='100%'>
+                  <InputField
+                    label={inviteContext?.url?.label || ''}
+                    labelId='doc-upload-url-label'
+                    fieldName={INVITE_APPLY_UPLOAD_KEY}
+                    id={INVITE_APPLY_UPLOAD_KEY}
+                    cols='30'
+                    rows='10'
+                    ariaDescribedby='invite-to-apply-upload-url-label'
+                    maxLength='255'
+                    validation={validate.isValidUrl('Please enter a valid URL')}
+                  />
+                </FormGrid.Item>
+              </FormGrid.Row>
+              <FormGrid.Row>
+                <FormGrid.Item width='100%'>
+                  <HelpText
+                    id='invite-to-apply-file-upload-url-help'
+                    note={inviteContext?.url?.helpText || ''}
+                  />
+                </FormGrid.Item>
+              </FormGrid.Row>
+              {inviteContext?.url?.urlPerApp && (
+                <p>
+                  <a
+                    href='#'
+                    onClick={(evt) => {
+                      setUrlPerApplcation(true)
+                      evt.preventDefault()
+                    }}
+                  >
+                    {inviteContext.url.urlPerApp}
+                  </a>
+                </p>
+              )}
+            </div>
           </div>
         )}
       </FormModal>
       <FormModal
         isOpen={inviteModalState.urlPerApp}
-        title='Add a document upload URL for each applicant'
-        subtitle='Enter the unique link each applicant will use to upload their documents.'
         onSubmit={oneUploadPerAppSubmit}
         handleClose={handleCloseInviteModal}
         primary='next'
@@ -415,7 +447,11 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
         styleType='large'
       >
         {(_values, _changeFieldValue, form) => (
-          <>
+          <div className={'modal--invite_content'}>
+            <InviteModalHeader
+              title='Add a document upload URL for each applicant'
+              subtitle='Enter the unique link each applicant will use to upload their documents.'
+            />
             <p>
               <a
                 href='#'
@@ -428,15 +464,11 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
               </a>
             </p>
             <InviteToApplyUploadUrlTable selectedData={selectedAppData} />
-          </>
+          </div>
         )}
       </FormModal>
       <FormModal
         isOpen={inviteModalState.setDeadline}
-        title='Set response deadline'
-        subtitle={
-          'Enter date that will show as the deadline for applicants to answer by.  If this is your first time contacting the applicant, you must give them at least 5 business days.'
-        }
         onSubmit={setdeadlineModalSubmit}
         handleClose={handleCloseInviteModal}
         primary='save'
@@ -449,81 +481,117 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
         initialValues={inviteModalValues}
       >
         {(_values, _changeFieldValue, form) => (
-          <div className={'form-group'}>
-            <FormGrid.Row>
-              <FormGrid.Item width='100%'>
-                <MultiDateField
-                  form={form}
-                  formName={INVITE_APPLY_DEADLINE_KEY}
-                  fieldName={INVITE_APPLY_DEADLINE_KEY}
-                  id={INVITE_APPLY_DEADLINE_KEY}
-                  label='Response deadline'
-                />
-              </FormGrid.Item>
-            </FormGrid.Row>
-            <FormGrid.Row>
-              <FormGrid.Item width='100%'>
-                <HelpText
-                  id='invite-to-apply-deadline-help'
-                  note='Example: July 27, 2025 is 07 27 2025'
-                />
-              </FormGrid.Item>
-            </FormGrid.Row>
+          <div className={'modal--invite_content'}>
+            <InviteModalHeader
+              title='Set document submission deadline'
+              subtitle={<>Enter date that will show as the deadline for applicants to answer by.</>}
+            />
+            <p>
+              If this is your first time contacting the applicant, you must give them{' '}
+              <span className='semi-bold'>at least 5 business days.</span>
+            </p>
+            <div className={'form-group'}>
+              <FormGrid.Row>
+                <FormGrid.Item width='100%'>
+                  <MultiDateField
+                    form={form}
+                    formName={INVITE_APPLY_DEADLINE_KEY}
+                    fieldName={INVITE_APPLY_DEADLINE_KEY}
+                    id={INVITE_APPLY_DEADLINE_KEY}
+                    label='Document submission deadline'
+                  />
+                </FormGrid.Item>
+              </FormGrid.Row>
+              <FormGrid.Row>
+                <FormGrid.Item width='100%'>
+                  <HelpText
+                    id='invite-to-apply-deadline-help'
+                    note='Example: July 27, 2025 is 07 27 2025'
+                  />
+                </FormGrid.Item>
+              </FormGrid.Row>
+            </div>
           </div>
         )}
       </FormModal>
       <FormModal
         isOpen={inviteModalState.review}
-        title='Review and send'
-        primary='send now'
+        primary={
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
+            <PaperPlaneTopIcon />
+            send now
+          </span>
+        }
         secondary='cancel'
         onSubmit={sendInvite}
         handleClose={handleCloseInviteModal}
         onSecondaryClick={handleCloseInviteModal}
       >
         {(_values, _changeFieldValue, _form) => (
-          <div className={'form-group'}>
-            <p>
-              When you’re ready, send an email to the applicants you selected. If you want,&nbsp;
-              <a onClick={() => showInviteModal('example')}>send yourself an example email</a> to
-              preview what applicants will see.
-            </p>
-            <p>
-              <label className='form-label'>You are sending</label>
-              Invitation to Apply
-            </p>
-            <p>
-              <label className='form-label'>
-                {inviteContext?.review?.url_label || ''}&nbsp;
-                <a
-                  onClick={() => {
-                    isUrlPerAppMode() ? showInviteModal('urlPerApp') : showInviteModal('uploadUrl')
-                  }}
-                >
-                  Edit
-                </a>
-              </label>
-              {isUrlPerAppMode() ? 'Multiple URLs' : inviteModalValues[INVITE_APPLY_UPLOAD_KEY]}
-            </p>
-            <p>
-              <label className='form-label'>
-                Deadline&nbsp;
-                <a
-                  data-testid='edit-deadline-link'
-                  onClick={() => {
-                    showInviteModal('setDeadline')
-                  }}
-                >
-                  Edit
-                </a>
-              </label>
-              {formatDeadline()}
-            </p>
-            <p>
-              <label className='form-label'>Send to</label>
-              {getSelectedApplicationIds().length} applicants and alternate contacts, if provided
-            </p>
-            {checkedAppsWithoutEmail() > 0 && (
+          <div className={'modal--invite_content'}>
+            <InviteModalHeader
+              className='modal--invite_header--bordered'
+              title='Review and send'
+              subtitle={
+                <>
+                  When you’re ready, send an email to the applicants you selected. If you
+                  want,&nbsp;
+                  <a className='lined' onClick={() => showInviteModal('example')}>
+                    send yourself an example email
+                  </a>{' '}
+                  to preview what applicants will see.
+                </>
+              }
+            />
+            <div className={'form-group'}>
+              <p>
+                <label className='form-label'>You are sending</label>
+                Invitation to Apply
+              </p>
+              <p>
+                <label className='form-label'>
+                  {inviteContext?.review?.url_label || ''}&nbsp;
+                  <a
+                    className='lined t-alt-sans:'
+                    onClick={() => {
+                      isUrlPerAppMode()
+                        ? showInviteModal('urlPerApp')
+                        : showInviteModal('uploadUrl')
+                    }}
+                    style={{
+                      fontFamily: '"Lato"',
+                      paddingLeft: '8px'
+                    }}
+                  >
+                    Edit
+                  </a>
+                </label>
+                {isUrlPerAppMode() ? 'Multiple URLs' : inviteModalValues[INVITE_APPLY_UPLOAD_KEY]}
+              </p>
+              <p>
+                <label className='form-label'>
+                  Deadline&nbsp;
+                  <a
+                    className='lined'
+                    data-testid='edit-deadline-link'
+                    onClick={() => {
+                      showInviteModal('setDeadline')
+                    }}
+                    style={{
+                      fontFamily: '"Lato"',
+                      paddingLeft: '8px'
+                    }}
+                  >
+                    Edit
+                  </a>
+                </label>
+                {formatDeadline()}
+              </p>
+              <p>
+                <label className='form-label'>Send to</label>
+                {getSelectedApplicationIds().length} applicants and alternate contacts, if provided
+              </p>
+              {/* {checkedAppsWithoutEmail() > 0 && ( */}
               <InfoAlert
                 message={
                   <span>
@@ -535,11 +603,12 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
                     After sending, we will show who you still need to contact on the applicant list.
                   </span>
                 }
-                icon='i-info'
+                icon={<InfoCircleIcon />}
                 closeType='none'
                 classes={['primary-alert', 'i2a-review']}
               />
-            )}
+              {/* )} */}
+            </div>
           </div>
         )}
       </FormModal>
@@ -560,38 +629,38 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
                 classes={['success-alert']}
               />
             )}
-            <header className='modal-inner margin-top'>
-              <h1 className='modal-title t-gamma no-margin'>See an example email</h1>
-            </header>
-            <section className='modal-inner'>
-              Send yourself an example email to see what recipients will see when they get your
-              email.
-            </section>
-            <FormGrid.Row>
-              <FormGrid.Item width='100%'>
-                <InputField
-                  label={'Email address'}
-                  labelId='example-email-label'
-                  fieldName={INVITE_APPLY_EXAMPLE_EMAIL}
-                  id={INVITE_APPLY_EXAMPLE_EMAIL}
-                  cols='30'
-                  rows='10'
-                  ariaDescribedby='invite-to-apply-example-label'
-                  maxLength='255'
-                  validation={validate.isValidEmailStrict(
-                    'Enter email address like: example@web.com'
-                  )}
-                />
-              </FormGrid.Item>
-            </FormGrid.Row>
-            <FormGrid.Row>
-              <FormGrid.Item width='100%'>
-                <HelpText
-                  id='invite-to-apply-file-example-help'
-                  note='Enter your own email address, or send it to a colleague'
-                />
-              </FormGrid.Item>
-            </FormGrid.Row>
+            <div className={'modal--invite_content'}>
+              <InviteModalHeader
+                title='See an example email'
+                subtitle='Send yourself an example email to see what recipients will see when they get your
+              email.'
+              />
+              <FormGrid.Row>
+                <FormGrid.Item width='100%'>
+                  <InputField
+                    label={'Email address'}
+                    labelId='example-email-label'
+                    fieldName={INVITE_APPLY_EXAMPLE_EMAIL}
+                    id={INVITE_APPLY_EXAMPLE_EMAIL}
+                    cols='30'
+                    rows='10'
+                    ariaDescribedby='invite-to-apply-example-label'
+                    maxLength='255'
+                    validation={validate.isValidEmailStrict(
+                      'Enter email address like: example@web.com'
+                    )}
+                  />
+                </FormGrid.Item>
+              </FormGrid.Row>
+              <FormGrid.Row>
+                <FormGrid.Item width='100%'>
+                  <HelpText
+                    id='invite-to-apply-file-example-help'
+                    note='Enter your own email address, or send it to a colleague'
+                  />
+                </FormGrid.Item>
+              </FormGrid.Row>
+            </div>
           </div>
         )}
       </FormModal>
