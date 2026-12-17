@@ -743,7 +743,7 @@ describe('LeaseUpApplicationsPage', () => {
           act(() => {
             fireEvent.click(screen.getByText('next'))
           })
-          expect(screen.getByText('Set response deadline')).toBeInTheDocument()
+          expect(screen.getByText('Set document submission deadline')).toBeInTheDocument()
 
           // invalid submission deadline date
           const documentUrlFieldMonth = screen.getByPlaceholderText('MM')
@@ -834,7 +834,7 @@ describe('LeaseUpApplicationsPage', () => {
           act(() => {
             fireEvent.click(screen.getByTestId('edit-deadline-link'))
           })
-          expect(screen.getByText('Set response deadline')).toBeInTheDocument()
+          expect(screen.getByText('Set document submission deadline')).toBeInTheDocument()
           act(() => {
             fireEvent.click(screen.getByText('save'))
           })
@@ -1092,7 +1092,7 @@ describe('LeaseUpApplicationsPage', () => {
           act(() => {
             fireEvent.click(screen.getByText('next'))
           })
-          expect(screen.getByText('Set response deadline')).toBeInTheDocument()
+          expect(screen.getByText('Set document submission deadline')).toBeInTheDocument()
 
           const documentUrlFieldMonth = screen.getByPlaceholderText('MM')
           const documentUrlFieldDay = screen.getByPlaceholderText('DD')
