@@ -9,7 +9,8 @@ import { useParams, useSearchParams, useLocation } from 'react-router-dom'
 import {
   applicationsPageLoadComplete,
   applicationsPageMounted,
-  applicationsTableFiltersApplied
+  applicationsTableFiltersApplied,
+  applicationsTablePageChanged
 } from 'components/lease_ups/actions/actionCreators'
 import { getLeaseUpApplicationFilters } from 'components/lease_ups/applicationFiltersConsts'
 import appPaths from 'utils/appPaths'
@@ -36,6 +37,7 @@ import { SALESFORCE_DATE_FORMAT } from 'utils/utils'
 import Context from './context'
 import LeaseUpApplicationsTableContainer from './LeaseUpApplicationsTableContainer'
 import { getApplicationsPagination, getListing } from './utils/leaseUpRequestUtils'
+import { getPageFromUrlParams } from './utils/pageUrlParams'
 import TableLayout from '../layouts/TableLayout'
 import { createFieldUpdateComment } from '../supplemental_application/utils/supplementalRequestUtils'
 
@@ -178,7 +180,7 @@ const LeaseUpApplicationsPage = () => {
   useAsync(
     () => {
       const urlFilters = {}
-      let { appliedFilters, page } = applicationsListData
+      let { appliedFilters } = applicationsListData
       getLeaseUpApplicationFilters(statusOptions).forEach((filter) => {
         const values = searchParams.getAll(filter.fieldName)
         if (values.length > 0) {
@@ -196,6 +198,12 @@ const LeaseUpApplicationsPage = () => {
         state.forceRefreshNextPageUpdate = true
         applicationsTableFiltersApplied(dispatch, appliedFilters)
       }
+
+      // The url is the source of truth for the current page. The copy in the app state is only
+      // used to link back to this page from an application's breadcrumbs. It must be set after
+      // the filters, because applying filters resets it.
+      const page = getPageFromUrlParams(searchParams)
+      applicationsTablePageChanged(dispatch, page)
 
       if (state.eagerPagination.isOverLimit(page)) {
         setState({
@@ -228,8 +236,9 @@ const LeaseUpApplicationsPage = () => {
       }
     },
     // Using location in the deps array allows us to run this effect:
-    // on mount, if the user changes the url manually, or if the user hits the back button
-    [location, applicationsListData.page, state.eagerPagination]
+    // on mount, if the user changes the page or filters, if the user changes the url manually,
+    // or if the user hits the back button
+    [location, state.eagerPagination]
   )
 
   useEffectOnMount(() => applicationsPageMounted(dispatch))

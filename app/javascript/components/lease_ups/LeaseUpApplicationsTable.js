@@ -2,13 +2,10 @@ import React from 'react'
 
 import classNames from 'classnames'
 import { trim } from 'lodash'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import ReactTable from 'react-table'
 
-import {
-  applicationRowClicked,
-  applicationsTablePageChanged
-} from 'components/lease_ups/actions/actionCreators'
+import { applicationRowClicked } from 'components/lease_ups/actions/actionCreators'
 import CheckboxCell from 'components/lease_ups/application_page/CheckboxCell'
 import PreferenceRankCell from 'components/lease_ups/application_page/PreferenceRankCell'
 import StatusCell from 'components/lease_ups/application_page/StatusCell'
@@ -17,6 +14,8 @@ import { useAppContext } from 'utils/customHooks'
 import { MAX_SERVER_LIMIT } from 'utils/EagerPagination'
 import { cellFormat } from 'utils/reactTableUtils'
 import { getLeaseUpStatusClass } from 'utils/statusUtils'
+
+import { getPageFromUrlParams, setPageInUrlParams } from './utils/pageUrlParams'
 
 const CELL_PADDING_PX = 16
 const STATUS_COLUMN_WIDTH_PX = 192
@@ -53,14 +52,14 @@ const LeaseUpApplicationsTable = ({
   onBulkCheckboxClick,
   statusOptions
 }) => {
-  const [
-    {
-      applicationsListData: { page }
-    },
-    dispatch
-  ] = useAppContext()
+  const [, dispatch] = useAppContext()
 
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const page = getPageFromUrlParams(searchParams)
+
+  const handlePageChange = (newPage) =>
+    setSearchParams((prevParams) => setPageInUrlParams(prevParams, newPage), { replace: true })
 
   const updateSelectedApplicationState = (application, navigateToApplication = false) => {
     applicationRowClicked(dispatch, application)
@@ -236,7 +235,7 @@ const LeaseUpApplicationsTable = ({
       className='rt-table-status'
       data={dataSet}
       page={page}
-      onPageChange={(newPage) => applicationsTablePageChanged(dispatch, newPage)}
+      onPageChange={handlePageChange}
       pages={pages}
       columns={columns}
       getTdProps={getTdProps}
