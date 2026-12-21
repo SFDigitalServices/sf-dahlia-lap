@@ -1,6 +1,6 @@
 {
   "name": "sf-dahlia-lap",
-  "stack": "heroku-22",
+  "stack": "heroku-26",
   "scripts": {
     "postdeploy": "rake db:migrate"
   },
