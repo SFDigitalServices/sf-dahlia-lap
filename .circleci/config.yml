@@ -67,6 +67,16 @@ commands:
       - run: pnpm cypress install
       - run: bundle --path vendor/bundle
       - run:
+          name: Run webpack dev server in background
+          command: bin/shakapacker-dev-server --hot
+          background: true
+      - run:
+          name: Wait for webpack bundle
+          command: |
+            curl --fail --silent --show-error --retry 30 --retry-delay 2 \
+              --retry-all-errors --retry-max-time 180 --max-time 120 \
+              --output /dev/null http://localhost:3035/packs/js/react_application.js
+      - run:
           name: Run rails server in background
           command: bundle exec rails server -p 3000
           background: true
