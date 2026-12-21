@@ -87,10 +87,10 @@ describe('LeaseUpApplicationsPage send email', () => {
       body: ''
     }).as('inviteToApplyErrorPost')
 
-    const alertStub = cy.stub().as('alertShown')
-    cy.on('window:alert', alertStub)
-
     visitLeaseUpListing()
+    cy.window().then((win) => {
+      cy.stub(win, 'alert').as('alertShown')
+    })
     cy.get(bulkActionCheckboxId(SECOND_ROW_LEASE_UP_APP_ID)).click()
     cy.selectStatusDropdownValue(
       rsvpSendEmailDropdown,

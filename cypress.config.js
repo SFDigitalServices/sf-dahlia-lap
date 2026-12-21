@@ -24,6 +24,7 @@ module.exports = defineConfig({
       LENDING_INSTITUTION: process.env.E2E_LENDING_INSTITUTION || 'Chase',
       LENDING_AGENT_ID: process.env.E2E_LENDING_AGENT_ID || '0030P00002NI63uQAD',
       COMMUNITY_LOGIN_URL: process.env.COMMUNITY_LOGIN_URL,
+      UNLEASH_URL: process.env.UNLEASH_URL,
       // Default to Automated Test Listing on Full
       NON_LEASE_UP_LISTING_ID: process.env.E2E_NON_LEASE_UP_LISTING_ID || 'a0W0P00000F8YG4UAN',
       // Default to Yellow Acres on Full

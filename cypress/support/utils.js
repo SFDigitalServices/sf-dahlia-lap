@@ -32,7 +32,13 @@ export const usingFixtures = () => {
 }
 
 export const interceptInviteToApplyFlag = (listingId) => {
-  cy.intercept('GET', 'https://dahlia-feature-service-fbc319c3f542.herokuapp.com/api/frontend**', {
+  const unleashUrl = Cypress.env('UNLEASH_URL')
+  if (!unleashUrl) {
+    throw new Error('UNLEASH_URL must be set to intercept invite-to-apply feature flags')
+  }
+
+  const frontendUrl = new URL('frontend', unleashUrl).href
+  cy.intercept('GET', `${frontendUrl}**`, {
     statusCode: 200,
     body: {
       toggles: [
