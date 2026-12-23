@@ -317,6 +317,17 @@ describe('Process Lottery Buckets', () => {
       expect(buckets.map((bucket) => bucket.shortCode)).toEqual(['RTR-S'])
     })
 
+    test('it should give Right to Return - Potrero its own column', () => {
+      const [, ...buckets] = massageLotteryBuckets([
+        {
+          preferenceShortCode: 'RTR-P',
+          preferenceResults: [{ lotteryNumber: 'one', lotteryRank: 1 }]
+        }
+      ])
+
+      expect(buckets.map((bucket) => bucket.shortCode)).toEqual(['RTR-P'])
+    })
+
     test('it should keep applicants from an unmapped preference in the unfiltered rank', () => {
       const warnings = []
       const [unfiltered, ...buckets] = massageLotteryBuckets(
