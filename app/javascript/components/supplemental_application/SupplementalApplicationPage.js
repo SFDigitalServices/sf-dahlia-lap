@@ -60,6 +60,7 @@ const SupplementalApplicationPage = () => {
   const [selectedTabKey, setSelectedTabKey] = useState(SUPP_TAB_KEY)
   const [
     {
+      applicationsListData,
       breadcrumbData,
       supplementalApplicationData: { supplemental, shortform }
     },
@@ -149,7 +150,11 @@ const SupplementalApplicationPage = () => {
 
   return (
     <CardLayout
-      pageHeader={getPageHeaderData(breadcrumbData.application, breadcrumbData.listing)}
+      pageHeader={getPageHeaderData(
+        breadcrumbData.application,
+        breadcrumbData.listing,
+        applicationsListData
+      )}
       tabSection={{ items: tabItems }}
     >
       <Loading

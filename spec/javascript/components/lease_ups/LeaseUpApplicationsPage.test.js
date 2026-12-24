@@ -1144,5 +1144,29 @@ describe('LeaseUpApplicationsPage', () => {
       expect(screen.getByDisplayValue(/andrew/i)).toBeInTheDocument()
       expect(screen.getByText('Vision/Hearing')).toBeInTheDocument()
     })
+
+    test('should pull the page number from the URL', async () => {
+      cleanup()
+      jest.clearAllMocks()
+
+      // page 15 (1-indexed) is eager page 14, which lives on server page 1
+      await act(() => getWrapper('page=15'))
+
+      expect(mockFetchLeaseUpApplicationsPagination.mock.calls).toHaveLength(1)
+      expect(mockFetchLeaseUpApplicationsPagination.mock.calls[0][1]).toBe(1)
+    })
+
+    test('should pull the page number from the URL alongside filters', async () => {
+      cleanup()
+      jest.clearAllMocks()
+
+      await act(() => getWrapper('status=Approved&page=15'))
+
+      expect(mockFetchLeaseUpApplicationsPagination.mock.calls).toHaveLength(1)
+      expect(mockFetchLeaseUpApplicationsPagination.mock.calls[0][1]).toBe(1)
+      expect(mockFetchLeaseUpApplicationsPagination.mock.calls[0][2]).toEqual({
+        filters: { status: ['Approved'] }
+      })
+    })
   })
 })
