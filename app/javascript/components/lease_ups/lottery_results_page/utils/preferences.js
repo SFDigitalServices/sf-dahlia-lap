@@ -63,6 +63,12 @@ const PreferenceDefinitions = [
     subtitle: NoSetAside
   },
   {
+    id: 'RTR-P',
+    name: 'Right to Return - Potrero',
+    shortName: 'RTR-P',
+    subtitle: NoSetAside
+  },
+  {
     id: 'V-COP',
     name: 'Veteran with Certificate of Preference (V-COP)',
     subtitle: Units100Pct
