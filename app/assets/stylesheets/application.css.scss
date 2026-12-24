@@ -13,10 +13,10 @@
  *= require_self
  */
 
- // TODO: This style is to temporarily make the application page tabs
- // look more like the supp app page tabs. We have an upcoming story
- // to restyle the whole application page to match the supp app page.
- // Remove this style when that story is complete.
+// TODO: This style is to temporarily make the application page tabs
+// look more like the supp app page tabs. We have an upcoming story
+// to restyle the whole application page to match the supp app page.
+// Remove this style when that story is complete.
 .application-details > .content-card:first-child {
   border-top: 0;
 }
@@ -30,7 +30,7 @@
   overflow-y: hidden;
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .ReactModal__Content {
     width: 90% !important;
   }
@@ -77,4 +77,34 @@
 
 .table-no-wrap {
   white-space: nowrap;
+}
+
+.modal--invite_content {
+  padding: 2rem 1.5rem 0.5rem;
+
+  .modal--invite_header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .modal-title {
+      color: #30383a;
+      font-family: 'Lato';
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+  }
+
+  .modal--invite_header--bordered {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--theme-border-default, #dedee0);
+  }
+
+  .i2a-review .info-alert-icon svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0;
+  }
 }

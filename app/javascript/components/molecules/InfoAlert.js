@@ -34,9 +34,13 @@ const InfoAlert = ({ icon, message, onCloseClick, closeType, classes = [] }) => 
       <div data-info className='info-alert-inner'>
         {closeType !== 'none' && getCloseLink(closeType, onCloseClick)}
         <span className='info-alert-icon ui-icon ui-medium'>
-          <svg>
-            <use xlinkHref={`#${icon}`} />
-          </svg>
+          {typeof icon === 'string' ? (
+            <svg>
+              <use xlinkHref={`#${icon}`} />
+            </svg>
+          ) : (
+            icon
+          )}
         </span>
         <p className='info-alert-body'>{message}</p>
       </div>
