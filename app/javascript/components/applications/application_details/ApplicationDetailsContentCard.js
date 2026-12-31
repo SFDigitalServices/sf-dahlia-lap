@@ -4,9 +4,8 @@ import { map, isBoolean } from 'lodash'
 import moment from 'moment-timezone'
 
 import arrayUtils from 'utils/arrayUtils'
+import { PACIFIC_TIMEZONE } from 'utils/consts'
 import { buildFields, formatValue, getFormatType } from 'utils/fieldSpecs'
-
-const PACIFIC_TIMEZONE = 'America/Los_Angeles'
 
 export const GMTToPacificTime = (gmtTime) => {
   if (!gmtTime) {

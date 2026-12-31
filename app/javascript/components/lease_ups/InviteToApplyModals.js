@@ -2,13 +2,14 @@ import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
 
 import arrayMutators from 'final-form-arrays'
 import { map } from 'lodash'
-import moment from 'moment'
+import moment from 'moment-timezone'
 
 import apiService from 'apiService'
 import Alerts from 'components/Alerts'
 import FormGrid from 'components/molecules/FormGrid'
 import InfoAlert from 'components/molecules/InfoAlert'
 import FormModal from 'components/organisms/FormModal'
+import { PACIFIC_TIMEZONE } from 'utils/consts'
 import { useStateObject } from 'utils/customHooks'
 import { InputField, HelpText } from 'utils/form/final_form/Field'
 import { MultiDateField } from 'utils/form/final_form/MultiDateField'
@@ -269,7 +270,7 @@ export const InviteToApplyModals = forwardRef((props, ref) => {
   const getDeadlineData = () => {
     const deadline = inviteModalValues[INVITE_APPLY_DEADLINE_KEY]
     const deadlineStr = `${deadline.year}-${deadline.month}-${deadline.day}`
-    const dateObj = moment(deadlineStr, 'YYYY-MM-DD').endOf('day')
+    const dateObj = moment.tz(deadlineStr, 'YYYY-MM-DD', PACIFIC_TIMEZONE).endOf('day')
 
     return { deadline, deadlineStr, dateObj }
   }
